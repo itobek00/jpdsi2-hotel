@@ -1,0 +1,8 @@
+.btn-primary {
+    background-color: #D4A574;
+    border-color: #D4A574;
+}
+
+.btn-primary:hover {
+    background-color: #B8936B;
+}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Moje Rezerwacje</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+<body class="container py-4">
+    <nav class="mb-4">
+        <a href="/" class="btn btn-secondary">&larr; Powrót</a>
+    </nav>
+
+    <h3>Moje Rezerwacje</h3>
+    <table class="table table-striped mt-3">
+        <thead>
+            <tr>
+                <th>Pokój nr</th>
+                <th>Przyjazd</th>
+                <th>Wyjazd</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="res : ${reservations}">
+                <td th:text="${res.room.roomNumber}">101</td>
+                <td th:text="${#temporals.format(res.startDate, 'dd/MM/yyyy')}">01/01/2023</td>
+                <td th:text="${#temporals.format(res.endDate, 'dd/MM/yyyy')}">05/01/2023</td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

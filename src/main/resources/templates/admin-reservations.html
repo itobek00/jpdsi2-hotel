@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <title>Rezerwacje Usera - Ciuraj Hotels</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+<body class="container py-4">
+    <nav class="mb-4">
+        <a href="/" class="btn btn-secondary">&larr; Powrót</a>
+    </nav>
+
+    <h3>Rezerwacje Klienta</h3>
+
+    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+    <table class="table table-striped table-hover mt-3">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Użytkownik</th>
+                <th>Pokój nr</th>
+                <th>Przyjazd</th>
+                <th>Wyjazd</th>
+                <th>Akcje</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="res : ${reservations}">
+                <td th:text="${res.id}">1</td>
+                <td th:text="${res.user.username}">user123</td>
+                <td th:text="${res.room.roomNumber}">101</td>
+                <td th:text="${#temporals.format(res.startDate, 'dd/MM/yyyy')}">01/01/2023</td>
+                <td th:text="${#temporals.format(res.endDate, 'dd/MM/yyyy')}">05/01/2023</td>
+                <td>
+                    <a th:href="@{'/admin/edit-reservation/' + ${res.id}}"
+                       class="btn btn-sm btn-warning">Edytuj</a>
+                    <a th:href="@{'/admin/delete-reservation/' + ${res.id}}"
+                       class="btn btn-sm btn-danger"
+                       onclick="return confirm('Usunąć te rezerwację?')">Usuń</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p th:if="${#lists.isEmpty(reservations)}" class="text-muted">brak rezerwacji w systemie.</p>
+</body>
+</html>
